@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ShiftLog — warm professional theme */
+:root {
+  --page: #f5f3ee;
+  --surface: #ffffff;
+  --surface-soft: #eef1ec;
+  --ink: #253448;
+  --muted: #778394;
+  --green: #355e4d;
+  --green-hover: #284a3b;
+  --border: #e2e7e1;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--page) !important;
+  color: var(--ink) !important;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #dce9df;
+  color: var(--green);
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+/* Remove the old dark surfaces */
+.bg-slate-950,
+.bg-slate-900,
+.bg-slate-800,
+.bg-gray-950,
+.bg-gray-900 {
+  background: var(--surface) !important;
+}
+
+.bg-slate-950 {
+  background: var(--page) !important;
+}
+
+.bg-slate-900 {
+  background: var(--surface) !important;
+}
+
+.bg-slate-800 {
+  background: var(--surface-soft) !important;
+}
+
+/* Header and navigation */
+header,
+nav {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+/* Typography */
+.text-slate-100,
+.text-slate-200,
+.text-white {
+  color: var(--ink) !important;
+}
+
+.text-slate-300,
+.text-slate-400,
+.text-slate-500,
+.text-gray-400 {
+  color: var(--muted) !important;
+}
+
+/* Borders */
+.border-slate-700,
+.border-slate-800,
+.border-slate-900,
+.border-gray-800 {
+  border-color: var(--border) !important;
+}
+
+/* ShiftLog branding */
+.text-gradient {
+  background: none !important;
+  -webkit-text-fill-color: var(--green) !important;
+  color: var(--green) !important;
+}
+
+/* Primary buttons */
+.bg-emerald-500,
+.bg-emerald-600,
+.bg-teal-500 {
+  background: var(--green) !important;
+  color: white !important;
+}
+
+.bg-emerald-500:hover,
+.bg-emerald-600:hover {
+  background: var(--green-hover) !important;
+}
+
+/* Recording button surfaces */
+.glass-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  backdrop-filter: none !important;
+}
+
+/* Inputs */
+textarea,
+input {
+  background: #fafbf9 !important;
+  color: var(--ink) !important;
+  border-color: var(--border) !important;
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: #9aa4af !important;
+}
+
+/* Remove dark gradients and glow */
+body {
+  background-image: none !important;
+  background-attachment: initial;
+}
+
+.shadow-emerald-500\/20,
+.shadow-emerald-500\/30 {
+  box-shadow: 0 8px 24px rgba(53, 94, 77, 0.12) !important;
+}
+
+/* Scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
