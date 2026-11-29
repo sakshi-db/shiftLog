@@ -1,9 +1,13 @@
-
 import express from "express";
 import multer from "multer";
+import cors from "cors";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+app.use(cors({
+  origin: true
+}));
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -23,11 +27,10 @@ app.post("/api/transcribe", upload.single("audio"), async (req, res) => {
     }
 
     const apiKey = process.env.TRANSCRIPTION_API_KEY;
-    const apiUrl =
-      process.env.TRANSCRIPTION_API_URL ||
+    const apiUrl = process.env.TRANSCRIPTION_API_URL ||
       "https://api.groq.com/openai/v1/audio/transcriptions";
-    const model =
-      process.env.TRANSCRIPTION_MODEL || "whisper-large-v3-turbo";
+    const model = process.env.TRANSCRIPTION_MODEL ||
+      "whisper-large-v3-turbo";
 
     if (!apiKey) {
       return res.status(500).json({
@@ -40,11 +43,7 @@ app.post("/api/transcribe", upload.single("audio"), async (req, res) => {
       type: req.file.mimetype || "audio/webm"
     });
 
-    formData.append(
-      "file",
-      audioBlob,
-      req.file.originalname || "recording.webm"
-    );
+    formData.append("file", audioBlob, req.file.originalname || "recording.webm");
     formData.append("model", model);
     formData.append("response_format", "json");
 
