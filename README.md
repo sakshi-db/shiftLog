@@ -17,7 +17,7 @@ ShiftLog is a voice-first overtime logging app that makes documenting extra work
 
 ## Tech Stack
 
-React · TypeScript · Vite · Tailwind CSS · Node.js · Docker · Groq Whisper API
+React · TypeScript · Vite · Tailwind CSS · Node.js · Docker · Groq Whisper API · Render & Vercel
 
 ## Try ShiftLog
 
